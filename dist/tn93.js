@@ -88,7 +88,6 @@
       /* T */ [0, 0, 0, 0]
     ];
 
-    const all_pairwise_counts_array = {}
     if(matchMode == 'SKIP'){
       for (let p = 0; p < L; p++){
         let c1 = mapChar[s1.charCodeAt(p)];
@@ -96,7 +95,6 @@
         if (c1 < 4 && c2 < 4){
           pairwiseCounts[c1][c2] += 1;
         }
-        all_pairwise_counts_array[p] = JSON.parse(JSON.stringify(pairwiseCounts));
       }
     } else if(matchMode == 'GAPMM'){
       for (let p = 0; p < L; p++){
@@ -269,10 +267,6 @@
         }
       }
     }
-    // const fs = require('fs');
-    // fs.writeFileSync("tn93_js_pairwise_counts.json", JSON.stringify(all_pairwise_counts_array));
-
-    // console.log(pairwiseCounts);
     let nucFreq = [0, 0, 0, 0];
     for (let c1 = 0; c1 < 4; c1++){
       for (let c2 = 0; c2 < 4; c2++){

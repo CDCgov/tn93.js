@@ -45,3 +45,15 @@ QUnit.test( "GapMM", assert => {
 	assert.notEqual(a, 1, "Function returns non-trivial results");
 	assert.ok(a - 0.045156 < .0000001 && a - 0.045156 > -.0000001, "Function is Correct.");
 });
+
+QUnit.test( "Skip mode does not copy the counts at every site", assert => {
+	var stringify = JSON.stringify;
+	var calls = 0;
+	JSON.stringify = function () { calls++; return stringify.apply(JSON, arguments); };
+	try {
+		tn93(s1, s2, "SKIP");
+	} finally {
+		JSON.stringify = stringify;
+	}
+	assert.equal(calls, 0, "No per-site debug snapshot of the count matrix (#24).");
+});
